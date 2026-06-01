@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang=en><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1.0">
+<title>KeyPool — AI API Key Management That Doesn't Suck</title>
+<meta name=description content="Auto-detect, rotate, and manage LLM API keys across 8 providers. Stop wasting tokens on dead keys.">
+<meta property=og:title content="KeyPool — AI API Key Management">
+<meta property=og:description content="Auto-rotate API keys. Never lose tokens to exhausted quotas again.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:linear-gradient(135deg,#0d1117 0%,#161b22 100%);color:#c9d1d9;font-family:-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh}
+.hero{text-align:center;padding:80px 20px 60px}
+.hero h1{font-size:56px;font-weight:800;background:linear-gradient(135deg,#58a6ff,#3fb950);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:16px}
+.hero p{font-size:20px;color:#8b949e;max-width:600px;margin:0 auto 32px}
+.cta{display:inline-block;padding:16px 40px;background:#238636;color:white;border-radius:8px;font-size:18px;font-weight:700;text-decoration:none;border:none;cursor:pointer}
+.cta:hover{background:#2ea043}
+.features{max-width:900px;margin:0 auto;padding:40px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+.card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:24px}
+.card h3{font-size:20px;margin-bottom:12px;color:#58a6ff}
+.card p{color:#8b949e;font-size:14px;line-height:1.6}
+.providers{text-align:center;padding:40px 20px}
+.providers h2{margin-bottom:24px}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.badge{background:#1f6feb22;border:1px solid #1f6feb44;border-radius:8px;padding:8px 16px;font-size:14px;color:#58a6ff}
+.waitlist{text-align:center;padding:60px 20px}
+.waitlist input{padding:12px 20px;width:300px;border-radius:8px;border:1px solid #30363d;background:#0d1117;color:#c9d1d9;font-size:16px}
+.success{color:#3fb950;margin-top:12px}
+footer{text-align:center;padding:40px;color:#484f58;font-size:12px}
+</style></head><body>
+<div class=hero>
+<h1>KeyPool</h1>
+<p>Auto-detect, rotate, and manage LLM API keys across OpenAI, Anthropic, DeepSeek, Groq, Gemini, Mistral, NVIDIA & DashScope. Stop wasting tokens on dead keys.</p>
+<a href="https://github.com/LucyAndLuna2023" class=cta>Star on GitHub</a>
+</div>
+<div class=features>
+<div class=card><h3>🔍 Auto-Detect</h3><p>Test all your keys against 8 providers in seconds. Know which ones work, which are exhausted, and which are dead — before your agent fails.</p></div>
+<div class=card><h3>🔄 Auto-Rotate</h3><p>When a key hits quota limits, automatically switch to the next available one. Zero downtime, zero manual intervention.</p></div>
+<div class=card><h3>📊 Dashboard</h3><p>Real-time view of all keys, providers, status, and rotation history. Never wonder "is my key still good?" again.</p></div>
+<div class=card><h3>🧩 8 Providers</h3><p>One API for OpenAI, Anthropic, DeepSeek, Groq, DashScope, Gemini, Mistral, and NVIDIA. Add new providers in minutes.</p></div>
+<div class=card><h3>💻 CLI + API</h3><p>Use the CLI for quick checks. Integrate the API into your agent pipeline. Works with any language, any framework.</p></div>
+<div class=card><h3>🛡️ Open Source</h3><p>MIT licensed. Self-hosted. Your keys never leave your infrastructure.</p></div>
+</div>
+<div class=providers>
+<h2>Supported Providers</h2>
+<div class=badges>
+<span class=badge>ANTHROPIC</span><span class=badge>DASHSCOPE</span><span class=badge>DEEPSEEK</span><span class=badge>GEMINI</span><span class=badge>GROQ</span><span class=badge>MISTRAL</span><span class=badge>NVIDIA</span><span class=badge>OPENAI</span>
+</div></div>
+<div class=waitlist>
+<h2>Get Early Access</h2>
+<p style="color:#8b949e;margin:12px 0">Launching on ProductHunt soon. Join the waitlist.</p>
+<form id=wl onsubmit="joinWaitlist(event)">
+<input type=email id=email placeholder="you@email.com" required>
+<button type=submit class=cta style="font-size:16px;padding:12px 32px;margin-left:8px">Join</button>
+</form>
+<div id=msg class=success></div>
+</div>
+<footer>© 2026 KeyPool. Built by developers, for developers. MIT License.</footer>
+<script>
+async function joinWaitlist(e){e.preventDefault();let email=document.getElementById('email').value;
+await fetch('/join?email='+encodeURIComponent(email));document.getElementById('msg').textContent='✅ You are on the list! See you on ProductHunt.'}
+</script></body></html>
